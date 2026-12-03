@@ -36,6 +36,9 @@ access:
   alert.tloi.shop:
     emails: [minhquandinhcao@gmail.com]
     github_teams: [tloi-dalat/SRE]
+  grafana.tloi.shop:
+    emails: [minhquandinhcao@gmail.com]
+    github_teams: [tloi-dalat/SRE, tloi-dalat/SWE]
 
 maintenance:
   tloi.shop:
@@ -94,3 +97,5 @@ ingress:
     service: http_status:404
   - hostname: alert.tloi.shop
     service: http://alertmanager.monitoring.svc.cluster.local:9093
+  - hostname: grafana.tloi.shop
+    service: http://grafana.monitoring.svc.cluster.local:80
