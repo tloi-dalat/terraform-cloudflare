@@ -30,6 +30,12 @@ access:
   postgres.tloi.shop:
     emails: [minhquandinhcao@gmail.com]
     github_teams: [tloi-dalat/SRE, tloi-dalat/SWE]
+  monitor.tloi.shop:
+    emails: [minhquandinhcao@gmail.com]
+    github_teams: [tloi-dalat/SRE, tloi-dalat/SWE]
+  alert.tloi.shop:
+    emails: [minhquandinhcao@gmail.com]
+    github_teams: [tloi-dalat/SRE]
 
 maintenance:
   tloi.shop:
@@ -77,3 +83,14 @@ ingress:
 
   - hostname: postgres.tloi.shop
     service: tcp://postgres-primary.database.svc.cluster.local:5432
+
+  - hostname: monitor.tloi.shop
+    path: ^/-/(quit|reload)$
+    service: http_status:404
+  - hostname: monitor.tloi.shop
+    service: http://prometheus.monitoring.svc.cluster.local:9090
+  - hostname: alert.tloi.shop
+    path: ^/-/(quit|reload)$
+    service: http_status:404
+  - hostname: alert.tloi.shop
+    service: http://alertmanager.monitoring.svc.cluster.local:9093
