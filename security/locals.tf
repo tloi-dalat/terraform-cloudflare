@@ -22,6 +22,12 @@ locals {
     }
   }
 
+  turnstile_hosts = merge([
+    for zone, hosts in local.hosts : {
+      for h in hosts : h.host => zone if try(h.rules.turnstile, false)
+    }
+  ]...)
+
   custom_rules = {
     for zone, z in local.zones : zone => [
       for r in [
