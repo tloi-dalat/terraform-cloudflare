@@ -51,3 +51,5 @@ ratelimit: |-
   http.request.uri.path wildcard "/ticket/*/notes" or
   http.request.uri.path wildcard "/organization/*/join" or
   http.request.uri.path wildcard "/organization/*/leave"
+
+turnstile: true
