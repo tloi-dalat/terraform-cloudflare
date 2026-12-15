@@ -112,6 +112,3 @@ ingress:
     service: http://alertmanager.monitoring.svc.cluster.local:9093
   - hostname: grafana.tloi.vn
     service: http://grafana.monitoring.svc.cluster.local:80
-
-  - hostname: litellm.tloi.vn
-    service: http://gateway.ai.svc.cluster.local:4000
