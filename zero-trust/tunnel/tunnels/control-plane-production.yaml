@@ -55,13 +55,9 @@ ingress:
 
   - hostname: argocd-hook.tloi.vn
     path: ^/api/webhook$
-    service: https://argocd-server.argocd.svc.cluster.local:443
-    origin_request:
-      no_tls_verify: true
+    service: http://argocd-server.argocd.svc.cluster.local:80
   - hostname: argocd.tloi.vn
-    service: https://argocd-server.argocd.svc.cluster.local:443
-    origin_request:
-      no_tls_verify: true
+    service: http://argocd-server.argocd.svc.cluster.local:80
 
   - hostname: atlantis-hook.tloi.vn
     path: ^/events$
