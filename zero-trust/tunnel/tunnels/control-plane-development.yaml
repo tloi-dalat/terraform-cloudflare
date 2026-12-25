@@ -52,13 +52,9 @@ ingress:
 
   - hostname: argocd-hook.tloi.shop
     path: ^/api/webhook$
-    service: https://argocd-server.argocd.svc.cluster.local:443
-    origin_request:
-      no_tls_verify: true
+    service: http://argocd-server.argocd.svc.cluster.local:80
   - hostname: argocd.tloi.shop
-    service: https://argocd-server.argocd.svc.cluster.local:443
-    origin_request:
-      no_tls_verify: true
+    service: http://argocd-server.argocd.svc.cluster.local:80
 
   - hostname: oj.tloi.shop
     path: ^/event/
